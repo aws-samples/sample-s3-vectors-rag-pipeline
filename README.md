@@ -40,11 +40,15 @@ Key characteristics:
 ### When another vector store fits better
 
 S3 Vectors is tuned for low cost at scale with sub-second queries, not for the lowest possible
-latency. Applications that require
-single-digit millisecond latency at high QPS, hybrid keyword-plus-vector search, or vectors next to
-operational records are generally better served by other solutions, such as
+latency. Applications that require single-digit millisecond latency at high QPS, or vectors next
+to operational records, are generally better served by other solutions, such as
 [Amazon DynamoDB](https://aws.amazon.com/blogs/aws/amazon-dynamodb-now-supports-real-time-vector-search-at-any-scale/),
 [Amazon OpenSearch Service](https://aws.amazon.com/opensearch-service/serverless-vector-database/), or [Amazon Aurora with pgvector](https://aws.amazon.com/blogs/database/running-pgvector-in-production-on-amazon-aurora-postgresql/).
+
+Keyword matching alongside similarity search is no longer one of those reasons. S3 Vectors runs
+full-text and hybrid queries on `ENHANCED` indexes and returns a single ranked list that combines
+exact term matching with semantic similarity. For more information, see
+[Hybrid search with Amazon S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html).
 
 ## Architecture
 
