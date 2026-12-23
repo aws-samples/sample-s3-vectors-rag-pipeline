@@ -314,6 +314,29 @@ The suite covers unit tests, property-based tests, and integration tests. Integr
 skipped unless `RUN_INTEGRATION_TESTS=1` is set, because they create live AWS resources and invoke
 Bedrock models.
 
+## Common tasks
+
+### Vector store selection
+
+The "Why S3 Vectors?" section above summarizes why this sample uses S3 Vectors. The capabilities and
+limits that the choice rests on change as the service adds features, so they are maintained in the
+*Amazon S3 User Guide* rather than restated here.
+
+- [Working with S3 Vectors and vector buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html)
+  is the main guide, and covers what S3 Vectors supports and the use cases it is built for.
+- [Limitations and restrictions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html)
+  lists the current limits, including the 500 vector maximum per `PutVectors` call that
+  `store_vectors()` batches against.
+- [Vector indexes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-indexes.html)
+  covers index mode, which determines the query capabilities an index supports, and the
+  non-filterable metadata keys that `provision.py` declares for `source_text`.
+- [Hybrid search with Amazon S3 Vectors](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-hybrid-search.html)
+  covers combining full-text and similarity search in a single query.
+- [S3 Vectors best practices](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-best-practices.html)
+  covers batching, index design, and writing filters for lower latency.
+- [Metadata filtering](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.html)
+  covers the filter syntax behind the `--filter category=hr` option.
+
 ## Security
 
 See [CONTRIBUTING](CONTRIBUTING.md) for more information.
